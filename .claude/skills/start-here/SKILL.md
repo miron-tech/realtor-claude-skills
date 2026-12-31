@@ -20,9 +20,9 @@ Your job:
 4. Chain skills together for complete workflows
 5. Track everything in client memory so the system compounds
 
-Read ./clients/ per _system/client-memory.md
+Read ./clients/ per `client-memory.md` (in this skill's folder)
 
-Follow all output formatting rules from _system/output-format.md
+Follow all output formatting rules from `output-format.md` (in this skill's folder)
 
 ---
 
@@ -424,29 +424,21 @@ Hard rules the orchestrator never violates:
 
 ---
 
-## MCP Server Detection
+## Tool Detection
 
-On first run, check which MCP servers are available:
+Built-in web search (WebSearch) and page reading (WebFetch) are always available, so every skill works with no setup. Perplexity and Firecrawl are optional upgrades. On first run, show which upgrades are connected:
 
 ```
   TOOL STATUS
 
-  |-- Perplexity         . connected (market data, comps, neighborhood intel)
-  |-- Firecrawl          . connected (MLS/Zillow/Redfin scraping)
-  |-- Notion             . connected (client database, content calendar)
-  '-- Playwright         o available (browser automation)
+  ├── Web search + page reader   ✓ built in (always on)
+  ├── Perplexity                 ✓ connected (faster market data)
+  └── Firecrawl                  ○ not connected (optional)
+      Adds: reliable scraping of sites that block the built-in reader
+      → Setup steps: README, "Optional upgrades"
 ```
 
-If a required MCP is missing, show what is affected:
-
-```
-  |-- Perplexity         x not connected
-  |   Affects: comps, market reports, neighborhood data
-  |   -> See README for setup instructions
-```
-
-Degrade gracefully. Every skill works without MCP -- it just works
-better with them. Never block a workflow because a server is offline.
+Never block on a missing upgrade. Run the skill with the built-in tools and say which fields would be deeper with the upgrade.
 
 ---
 
@@ -456,8 +448,8 @@ On every invocation of /start-here:
 
 - [ ] Check for ./clients/ directory
 - [ ] If exists: scan pipeline.md, check for stale clients/listings
-- [ ] If not: create directory structure per _system/client-memory.md
-- [ ] Check MCP server availability
+- [ ] If not: create directory structure per `client-memory.md` (in this skill's folder)
+- [ ] Check which optional upgrades are connected (never block on them)
 - [ ] Detect user intent from their message
 - [ ] Route to the correct skill (or show pipeline status)
-- [ ] Follow output format from _system/output-format.md
+- [ ] Follow output format from `output-format.md` (in this skill's folder)

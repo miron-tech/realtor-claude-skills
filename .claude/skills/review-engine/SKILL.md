@@ -9,9 +9,20 @@ description: "Generate post-close review requests, review response templates, re
 
 ---
 
-## PREREQUISITE
+## TOOLS (all optional)
 - None required. This skill works without MCP.
 - **Perplexity MCP** — optional, for pulling review velocity benchmarks and local competition review counts.
+
+**None of these are required.** This skill runs on Claude Code's built-in web search (WebSearch) and page reader (WebFetch). The tools above are upgrades: use each one when it's connected. When one isn't, use the fallback below and keep going. Never stop to ask the user to install something.
+
+| Upgrade | Fallback when it's not connected |
+|---------|----------------------------------|
+| Perplexity | WebSearch. Run 2-3 focused searches in place of one Perplexity question, and read the top results with WebFetch when the snippet isn't enough. |
+| Firecrawl (scrape/search) | WebFetch on the page URL. To find a URL, WebSearch with `site:` plus the name or address. |
+
+Big sites (Redfin, Zillow, Yelp, Google Maps) often block WebFetch. When a page is blocked, try another source, use the facts shown in search result snippets, and mark those fields **(unverified)**. If you still can't get a fact, ask the user for it in one line and continue with the rest.
+
+When any fallback was used, end the output with one line naming the data that Perplexity or Firecrawl would have made deeper, and point to the README's "Optional upgrades" section.
 
 ---
 
@@ -234,8 +245,8 @@ IF agent says "I got a bad review"
 - [ ] HEARD framework responses stay under 150 words
 - [ ] Never argue with a negative reviewer. Ever.
 - [ ] No HARD NO words from brand voice
-- [ ] Follow _system/output-format.md for all output formatting
-- [ ] Save to ./clients/ per _system/client-memory.md
+- [ ] Follow `../start-here/output-format.md` (path is relative to this skill's folder) for all output formatting
+- [ ] Save to ./clients/ per `../start-here/client-memory.md`
 - [ ] Update pipeline.md when a deal moves to Closed
 - [ ] Add client to sphere/contacts.md after close
 - [ ] Every text under 300 characters
@@ -540,7 +551,7 @@ IF agent says "I got a bad review"
 
 ## OUTPUT FORMAT
 
-Follow `_system/output-format.md` for visual formatting. Every report includes:
+Follow `../start-here/output-format.md` for visual formatting. Every report includes:
 
 1. **Header** — REVIEW & REFERRAL ENGINE with client name and property
 2. **Transaction Summary** — client, type, address, close date, highlights
@@ -557,7 +568,7 @@ Follow `_system/output-format.md` for visual formatting. Every report includes:
 
 ## CLIENT MEMORY
 
-Read: `./clients/{client-slug}/notes.md`, `./clients/pipeline.md` per _system/client-memory.md
+Read: `./clients/{client-slug}/notes.md`, `./clients/pipeline.md` per `../start-here/client-memory.md`
 
 **On every run:**
 1. Check if client exists in pipeline.md

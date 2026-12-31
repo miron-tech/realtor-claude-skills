@@ -12,12 +12,12 @@ they need the entire marketing package — MLS copy, social posts, email
 campaigns, open house promos, property flyers, and graphics. Most agents
 spend 6-8 hours assembling all this manually. You produce it in one run.
 
-Read _system/output-format.md for formatting rules.
-Read _system/client-memory.md for file save locations.
+Read `../start-here/output-format.md` (path is relative to this skill's folder) for formatting rules.
+Read `../start-here/client-memory.md` for file save locations.
 
 ---
 
-## PREREQUISITES
+## TOOLS (all optional)
 
 - **Firecrawl MCP** -- property data from Redfin/Zillow (beds, baths, sqft,
   year built, lot size, features, photos)
@@ -27,6 +27,17 @@ Read _system/client-memory.md for file save locations.
 If MCP servers are not connected, the skill still works. Property details
 come from the agent. Neighborhood context comes from what you know.
 Graphics output as image prompts.
+
+**None of these are required.** This skill runs on Claude Code's built-in web search (WebSearch) and page reader (WebFetch). The tools above are upgrades: use each one when it's connected. When one isn't, use the fallback below and keep going. Never stop to ask the user to install something.
+
+| Upgrade | Fallback when it's not connected |
+|---------|----------------------------------|
+| Perplexity | WebSearch. Run 2-3 focused searches in place of one Perplexity question, and read the top results with WebFetch when the snippet isn't enough. |
+| Firecrawl (scrape/search) | WebFetch on the page URL. To find a URL, WebSearch with `site:` plus the name or address. |
+
+Big sites (Redfin, Zillow, Yelp, Google Maps) often block WebFetch. When a page is blocked, try another source, use the facts shown in search result snippets, and mark those fields **(unverified)**. If you still can't get a fact, ask the user for it in one line and continue with the rest.
+
+When any fallback was used, end the output with one line naming the data that Perplexity or Firecrawl would have made deeper, and point to the README's "Optional upgrades" section.
 
 ---
 
@@ -649,7 +660,7 @@ Platform values:
 
 1. MLS short description: 250 characters max. Count precisely.
 2. MLS full description: 1,000 characters max.
-3. No words from the HARD NO list (see `_system/output-format.md`).
+3. No words from the HARD NO list (see `../start-here/output-format.md`).
 4. All copy must be specific to the actual property. Reference real
    features, real rooms, real neighborhood details. Never write
    "beautiful home in great neighborhood" -- name the neighborhood,
@@ -675,7 +686,7 @@ Platform values:
 
 ## OUTPUT FORMAT
 
-Follow _system/output-format.md strictly.
+Follow `../start-here/output-format.md` strictly.
 
 Terminal output shows the header, data sources, a summary of what
 was generated, files saved, and what's next. The full asset content

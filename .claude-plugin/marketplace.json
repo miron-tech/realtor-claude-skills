@@ -1,0 +1,16 @@
+{
+  "name": "rankgrid-realtor",
+  "description": "RankGrid's free Claude Code skills: realtor pack.",
+  "owner": {
+    "name": "RankGrid",
+    "url": "https://rankgrid.ai"
+  },
+  "plugins": [
+    {
+      "name": "realtor",
+      "source": "./",
+      "description": "Claude Code skills for real estate agents: lead research, live comps, listing presentations, listing marketing, open houses, market reports, nurture sequences, sphere and review engines, and investor analysis.",
+      "category": "business"
+    }
+  ]
+}

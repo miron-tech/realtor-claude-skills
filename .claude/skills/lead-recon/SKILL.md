@@ -9,9 +9,20 @@ description: "Instantly research an incoming lead — property data, area contex
 
 ---
 
-## PREREQUISITE
+## TOOLS (all optional)
 - **Perplexity MCP** — area data, school ratings, market context
 - **Firecrawl MCP** — scraping Redfin/Zillow for property details
+
+**None of these are required.** This skill runs on Claude Code's built-in web search (WebSearch) and page reader (WebFetch). The tools above are upgrades: use each one when it's connected. When one isn't, use the fallback below and keep going. Never stop to ask the user to install something.
+
+| Upgrade | Fallback when it's not connected |
+|---------|----------------------------------|
+| Perplexity | WebSearch. Run 2-3 focused searches in place of one Perplexity question, and read the top results with WebFetch when the snippet isn't enough. |
+| Firecrawl (scrape/search) | WebFetch on the page URL. To find a URL, WebSearch with `site:` plus the name or address. |
+
+Big sites (Redfin, Zillow, Yelp, Google Maps) often block WebFetch. When a page is blocked, try another source, use the facts shown in search result snippets, and mark those fields **(unverified)**. If you still can't get a fact, ask the user for it in one line and continue with the rest.
+
+When any fallback was used, end the output with one line naming the data that Perplexity or Firecrawl would have made deeper, and point to the README's "Optional upgrades" section.
 
 ---
 
@@ -403,8 +414,8 @@ DEFAULT → Fast Mode
 - [ ] Always show data sources and flag estimated vs confirmed data
 - [ ] Speed responses must feel like a human texted it — no corporate language
 - [ ] No "Thank you for reaching out," "I'd love to help you," "Don't hesitate to reach out"
-- [ ] Follow _system/output-format.md for all output formatting
-- [ ] Save to ./clients/ per _system/client-memory.md
+- [ ] Follow `../start-here/output-format.md` (path is relative to this skill's folder) for all output formatting
+- [ ] Save to ./clients/ per `../start-here/client-memory.md`
 - [ ] No HARD NO words from brand voice (no "game-changing," "best practices," "at the end of the day," "leverage," "utilize," "circle back," "touch base")
 - [ ] Fast Mode target: 60 seconds. Deep Mode target: 5 minutes. Do not exceed.
 - [ ] Always end speed responses with a question
@@ -855,7 +866,7 @@ DEFAULT → Fast Mode
 
 ## OUTPUT FORMAT
 
-Follow `_system/output-format.md` for visual formatting. Every report includes:
+Follow `../start-here/output-format.md` for visual formatting. Every report includes:
 
 **Fast Mode delivers:**
 1. **Header** — LEAD RECON REPORT (Fast or Deep mode noted)

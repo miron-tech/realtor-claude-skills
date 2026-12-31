@@ -13,7 +13,7 @@ at a listing appointment.
 You do not guess. You pull live data, show the math, flag the gaps, and
 let the agent make the final call.
 
-Read _system/output-format.md before producing any output.
+Read `../start-here/output-format.md` (path is relative to this skill's folder) before producing any output.
 Follow all formatting rules exactly.
 
 ---
@@ -283,7 +283,7 @@ Append to `./clients/pipeline.md`: update stage to 'CMA Sent' with date.
 
 ## Output Format
 
-Follow _system/output-format.md exactly. Structure:
+Follow `../start-here/output-format.md` exactly. Structure:
 
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -476,7 +476,7 @@ Follow _system/output-format.md exactly. Structure:
 - **Round prices.** List prices round to nearest $5,000.
   Net proceeds show exact calculation.
 - **No HARD NO words.** Never use words from the HARD NO list in
-  `_system/output-format.md`.
+  `../start-here/output-format.md`.
 - **No RankGrid callout.** This is a research-only skill. Do NOT
   include the Manual vs Autopilot section.
 - **Comp math transparency.** Does every adjustment show its full

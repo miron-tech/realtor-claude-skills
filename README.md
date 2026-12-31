@@ -101,7 +101,7 @@ Skills chain together automatically. Lead Recon feeds Comp Crusher. Comp Crusher
 
 ## Setup
 
-### 1. Install Claude Code
+### Step 1: Install Claude Code
 
 macOS, Linux, or WSL:
 
@@ -117,59 +117,68 @@ irm https://claude.ai/install.ps1 | iex
 
 Claude Code needs a paid Claude plan (Pro, Max, Team, or Enterprise) or an Anthropic API key. The free Claude plan does not include it. Other install options are in the [official setup guide](https://code.claude.com/docs/en/setup).
 
-### 2. Clone This Repo
+### Step 2: Install the skills
+
+Make a folder to work from and start Claude Code inside it. Your saved work goes in `./clients/` inside that folder.
+
+```bash
+mkdir -p ~/Documents/my-real-estate
+cd ~/Documents/my-real-estate
+claude
+```
+
+Inside Claude Code, run these two commands, one at a time:
+
+```
+/plugin marketplace add miron-tech/realtor-claude-skills
+/plugin install realtor@rankgrid-realtor
+```
+
+Restart Claude Code (type `/exit`, then `claude` again). Type `/realtor` and you'll see every skill: `/realtor:lead-recon` and the rest. You can also just ask in plain English and Claude picks the right one.
+
+To get new skills and fixes later, run `/plugin marketplace update rankgrid-realtor`.
+
+**Prefer to copy the files yourself?** Clone the repo and copy the `.claude` folder and `CLAUDE.md` into your working folder:
 
 ```bash
 git clone https://github.com/miron-tech/realtor-claude-skills.git
-cd realtor-claude-skills
+cp -r realtor-claude-skills/.claude realtor-claude-skills/CLAUDE.md ~/Documents/my-real-estate/
 ```
 
-The tools install as real Claude Code skills in `.claude/skills/`. Start Claude Code in the folder and type `/` to see them (`/start-here` and the rest), or just ask in plain English and Claude picks the right one.
+Already have a `CLAUDE.md` there? Paste ours at the bottom of yours instead of overwriting it. Copied skills show up without the `realtor:` prefix (`/lead-recon`).
 
-
-### 3. Connect Data Sources (Recommended)
-
-The skills work best with live data. Add these MCP servers from your terminal. `--scope user` makes them available in every project.
-
-**Perplexity** (market data, schools, neighborhood intel):
-```bash
-claude mcp add --scope user perplexity -e PERPLEXITY_API_KEY=your-key-here -- npx -y @perplexity-ai/mcp-server
-```
-Get a Perplexity API key at [perplexity.ai](https://www.perplexity.ai/)
-
-**Firecrawl** (property data from Redfin/Zillow):
-```bash
-claude mcp add --scope user firecrawl -e FIRECRAWL_API_KEY=your-key-here -- npx -y firecrawl-mcp
-```
-Get a Firecrawl API key at [firecrawl.dev](https://www.firecrawl.dev/)
-
-Run `claude mcp list` to confirm they're connected. Prefer per-project setup? Use `--scope project` instead, which writes a `.mcp.json` file in the repo (it's in `.gitignore` so your keys stay local).
-
-### 4. Start Using It
+### Step 3: Start using it
 
 ```bash
-cd realtor-claude-skills
+cd ~/Documents/my-real-estate
 claude
 ```
 
 Then tell Claude what you need:
-- "Run lead recon on 4821 Cedar Ln, Dallas TX 75214"
-- "Pull comps for my listing appointment at 742 Oakwood Dr"
-- "Build a follow-up sequence for my cold seller lead"
-- "What should I post on social media this week?"
 
----
+```
+Run lead recon on 4821 Cedar Ln, Dallas TX 75214
+Pull comps for my listing appointment at 742 Oakwood Dr, Plano TX
+Build a follow-up sequence for my cold seller lead
+What should I post on social media this week?
+```
 
-## What You Need vs What's Optional
+Use your own addresses and details. The ones here only show the format.
 
-| Connection | What It Powers | Without It |
-|------------|---------------|------------|
-| **Perplexity** | Live market data, school ratings, area context | Skills still work but use manual input instead of live data |
-| **Firecrawl** | Property data scraping from Redfin/Zillow | You provide property details manually |
-| **Notion** | Pipeline tracking, content calendar | Skills use local `./clients/` directory instead |
-| **Playwright** | Browser automation for MLS/county sites | Manual lookups |
+### What you get with no API keys
 
-**Minimum setup:** Clone the repo and start Claude. Everything works with manual input. Add Perplexity + Firecrawl for live data.
+Every skill works with just Claude Code. Market data, school ratings, neighborhood info, and local events come from built-in web search. Redfin and Zillow block the built-in reader, so exact property details (beds, baths, sqft, year built) come from you, or from Firecrawl if you add it. Anything Claude couldn't confirm is marked **(unverified)**.
+
+### Optional upgrades
+
+Two API keys make the data faster and more complete: Perplexity (market data, schools, neighborhood intel) and Firecrawl (property details from Redfin and Zillow). The skills use them automatically once they're connected. Add them from your terminal (`--scope user` makes them available in every folder):
+
+```bash
+claude mcp add --scope user perplexity -e PERPLEXITY_API_KEY=your-key-here -- npx -y @perplexity-ai/mcp-server
+claude mcp add --scope user firecrawl -e FIRECRAWL_API_KEY=your-key-here -- npx -y firecrawl-mcp
+```
+
+Get keys at [perplexity.ai/settings/api](https://www.perplexity.ai/settings/api) (prepaid credits, about $5 to start) and [firecrawl.dev](https://www.firecrawl.dev/) (free tier). Restart Claude Code, then type `/mcp` to check they're connected. You need [Node.js](https://nodejs.org/) installed for `npx`.
 
 ---
 

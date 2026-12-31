@@ -17,8 +17,8 @@ they will run for the seller's home.
 That is the difference. The agent who shows the work before they get
 hired is the agent who gets hired.
 
-Read ./clients/ per _system/client-memory.md
-Follow all output formatting rules from _system/output-format.md
+Read ./clients/ per `../start-here/client-memory.md` (path is relative to this skill's folder)
+Follow all output formatting rules from `../start-here/output-format.md`
 
 ---
 
@@ -76,7 +76,7 @@ IF ./clients/{slug}/comp-analysis.md exists
    -> Note: "Using comp data from [date]"
 
 IF no comp data exists for this address
-   -> Show gap notice (per _system/output-format.md)
+   -> Show gap notice (per `../start-here/output-format.md`)
    -> Recommend: /comp-crusher first (~5 min)
    -> Offer: "Continue without" — presentation will have
       placeholder pricing and no net sheet

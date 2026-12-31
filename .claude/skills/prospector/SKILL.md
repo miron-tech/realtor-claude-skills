@@ -13,12 +13,23 @@ description: "Research expired listings, FSBOs, and circle prospecting opportuni
 
 ---
 
-## PREREQUISITE
+## TOOLS (all optional)
 
 - **Firecrawl MCP** -- scrapes original listings from Redfin/Zillow/Realtor.com
 - **Perplexity MCP** -- pulls market context, comps, and neighborhood data
-- Read `_system/output-format.md` before producing any output
-- Read `_system/client-memory.md` for save locations
+- Read `../start-here/output-format.md` (path is relative to this skill's folder) before producing any output
+- Read `../start-here/client-memory.md` for save locations
+
+**None of these are required.** This skill runs on Claude Code's built-in web search (WebSearch) and page reader (WebFetch). The tools above are upgrades: use each one when it's connected. When one isn't, use the fallback below and keep going. Never stop to ask the user to install something.
+
+| Upgrade | Fallback when it's not connected |
+|---------|----------------------------------|
+| Perplexity | WebSearch. Run 2-3 focused searches in place of one Perplexity question, and read the top results with WebFetch when the snippet isn't enough. |
+| Firecrawl (scrape/search) | WebFetch on the page URL. To find a URL, WebSearch with `site:` plus the name or address. |
+
+Big sites (Redfin, Zillow, Yelp, Google Maps) often block WebFetch. When a page is blocked, try another source, use the facts shown in search result snippets, and mark those fields **(unverified)**. If you still can't get a fact, ask the user for it in one line and continue with the rest.
+
+When any fallback was used, end the output with one line naming the data that Perplexity or Firecrawl would have made deeper, and point to the README's "Optional upgrades" section.
 
 ---
 
@@ -1061,7 +1072,7 @@ Input: "1847 Lakewood Blvd, Dallas TX 75214" -- expired
 
 ## CONSTRAINTS
 
-- No words from the HARD NO list (`_system/output-format.md`)
+- No words from the HARD NO list (`../start-here/output-format.md`)
 - Never trash the previous agent -- show expertise, not criticism
 - Every script must reference specific data from the analysis
 - Phone scripts must include objection handling (minimum 3 objections)
@@ -1074,8 +1085,8 @@ Input: "1847 Lakewood Blvd, Dallas TX 75214" -- expired
 - All scripts must feel like a conversation, not a pitch
 - Do not invent listing data -- if Firecrawl cannot find the listing,
   note what is missing and work with available data
-- All output follows `_system/output-format.md`
-- All saves follow `_system/client-memory.md`
+- All output follows `../start-here/output-format.md`
+- All saves follow `../start-here/client-memory.md`
 
 ---
 

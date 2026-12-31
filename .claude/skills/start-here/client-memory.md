@@ -15,7 +15,7 @@ analyzed, and sphere contacts you're nurturing. It lives in a
 
 Skills reference this file with:
 ```
-Read ./clients/ per _system/client-memory.md
+Read ./clients/ per the rules in this file
 ```
 
 ---

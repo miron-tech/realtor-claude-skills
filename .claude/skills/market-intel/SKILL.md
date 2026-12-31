@@ -12,12 +12,23 @@ description: "Pull live market data for any ZIP or neighborhood and generate cli
 
 ---
 
-## PREREQUISITE
+## TOOLS (all optional)
 
 - **Perplexity MCP** -- pulls live market data (active listings,
   pending, sold, median price, DOM, inventory, trends)
-- Read `_system/output-format.md` before producing any output
-- Read `_system/client-memory.md` for save locations
+- Read `../start-here/output-format.md` (path is relative to this skill's folder) before producing any output
+- Read `../start-here/client-memory.md` for save locations
+
+**None of these are required.** This skill runs on Claude Code's built-in web search (WebSearch) and page reader (WebFetch). The tools above are upgrades: use each one when it's connected. When one isn't, use the fallback below and keep going. Never stop to ask the user to install something.
+
+| Upgrade | Fallback when it's not connected |
+|---------|----------------------------------|
+| Perplexity | WebSearch. Run 2-3 focused searches in place of one Perplexity question, and read the top results with WebFetch when the snippet isn't enough. |
+| Firecrawl (scrape/search) | WebFetch on the page URL. To find a URL, WebSearch with `site:` plus the name or address. |
+
+Big sites (Redfin, Zillow, Yelp, Google Maps) often block WebFetch. When a page is blocked, try another source, use the facts shown in search result snippets, and mark those fields **(unverified)**. If you still can't get a fact, ask the user for it in one line and continue with the rest.
+
+When any fallback was used, end the output with one line naming the data that Perplexity or Firecrawl would have made deeper, and point to the README's "Optional upgrades" section.
 
 ---
 
@@ -916,7 +927,7 @@ Here is the full output for ZIP code 75214 (Lakewood, Dallas TX):
 
 ## CONSTRAINTS
 
-- No words from the HARD NO list (`_system/output-format.md`)
+- No words from the HARD NO list (`../start-here/output-format.md`)
 - All scripts must feel conversational, not salesy
 - Reference specific data in every piece -- never generic
 - Every content piece must be able to stand alone
@@ -930,8 +941,8 @@ Here is the full output for ZIP code 75214 (Lakewood, Dallas TX):
 - LinkedIn: professional but not corporate
 - Nextdoor: 100-175 words, neighbor tone, no links, no hashtags, no "DM me" CTAs
 - Always include the agent's name if provided
-- All output follows `_system/output-format.md`
-- All saves follow `_system/client-memory.md`
+- All output follows `../start-here/output-format.md`
+- All saves follow `../start-here/client-memory.md`
 
 ---
 

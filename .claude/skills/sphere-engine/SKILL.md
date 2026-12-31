@@ -9,9 +9,20 @@ description: "Build and maintain a 12-month touch calendar for past clients and 
 
 ---
 
-## PREREQUISITE
+## TOOLS (all optional)
 - **Perplexity MCP** — local event research, market data for personalized updates
 - **Firecrawl MCP** — optional, for scraping neighborhood market stats
+
+**None of these are required.** This skill runs on Claude Code's built-in web search (WebSearch) and page reader (WebFetch). The tools above are upgrades: use each one when it's connected. When one isn't, use the fallback below and keep going. Never stop to ask the user to install something.
+
+| Upgrade | Fallback when it's not connected |
+|---------|----------------------------------|
+| Perplexity | WebSearch. Run 2-3 focused searches in place of one Perplexity question, and read the top results with WebFetch when the snippet isn't enough. |
+| Firecrawl (scrape/search) | WebFetch on the page URL. To find a URL, WebSearch with `site:` plus the name or address. |
+
+Big sites (Redfin, Zillow, Yelp, Google Maps) often block WebFetch. When a page is blocked, try another source, use the facts shown in search result snippets, and mark those fields **(unverified)**. If you still can't get a fact, ask the user for it in one line and continue with the rest.
+
+When any fallback was used, end the output with one line naming the data that Perplexity or Firecrawl would have made deeper, and point to the README's "Optional upgrades" section.
 
 ---
 
@@ -242,8 +253,8 @@ search_context_size: "medium"
 - [ ] SMS versions under 300 characters
 - [ ] Handwritten notes only for high-value contacts (recent clients, top referrers)
 - [ ] Market data must include sources and dates
-- [ ] Follow _system/output-format.md for all output formatting
-- [ ] Save to ./clients/ per _system/client-memory.md
+- [ ] Follow `../start-here/output-format.md` (path is relative to this skill's folder) for all output formatting
+- [ ] Save to ./clients/ per `../start-here/client-memory.md`
 - [ ] Sphere contacts saved to ./clients/sphere/contacts.md
 - [ ] Calendar saved to ./clients/content-calendar.md
 - [ ] No hype, no "I'd love to help," no corporate newsletter language
@@ -616,7 +627,7 @@ search_context_size: "medium"
 
 ## OUTPUT FORMAT
 
-Follow `_system/output-format.md` for visual formatting. Every report includes:
+Follow `../start-here/output-format.md` for visual formatting. Every report includes:
 
 1. **Header** — SPHERE ENGINE with contact name and property
 2. **Contact Profile** — name, address, transaction, category, cadence
@@ -631,7 +642,7 @@ Follow `_system/output-format.md` for visual formatting. Every report includes:
 
 ## CLIENT MEMORY
 
-Read: `./clients/sphere/contacts.md` per _system/client-memory.md
+Read: `./clients/sphere/contacts.md` per `../start-here/client-memory.md`
 
 **On every run:**
 1. Check if contact exists in `sphere/contacts.md`

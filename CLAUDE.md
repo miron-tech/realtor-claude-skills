@@ -6,14 +6,14 @@
 ## First Step On Any Task
 1. Read `.claude/skills/start-here/SKILL.md` — it routes every request to the correct skill
 2. Follow the skill's process and output format
-3. All output follows `_system/output-format.md` formatting rules
-4. All client data follows `_system/client-memory.md` persistence rules
+3. All output follows `.claude/skills/start-here/output-format.md` formatting rules
+4. All client data follows `.claude/skills/start-here/client-memory.md` persistence rules
 
 ## System Files
 | File | Purpose |
 |------|---------|
-| `_system/output-format.md` | Visual design system — character palette, section order, templates |
-| `_system/client-memory.md` | Persistent state — how to read/write `./clients/` directory |
+| `.claude/skills/start-here/output-format.md` | Visual design system — character palette, section order, templates |
+| `.claude/skills/start-here/client-memory.md` | Persistent state — how to read/write `./clients/` directory |
 
 ## Data Sources
 
@@ -119,7 +119,7 @@ Neighborhood Dominator → generates long-term positioning
 Skills receive ONLY the data they need from prior skills. See `.claude/skills/start-here/SKILL.md` for the full matrix. Key rule: selective context produces better output than dumping everything.
 
 ## Client Memory
-All client data persists in `./clients/`. See `_system/client-memory.md` for the full protocol:
+All client data persists in `./clients/`. See `.claude/skills/start-here/client-memory.md` for the full protocol:
 - Per-client folders with recon, sequences, comps, assets
 - Market profile cache by ZIP (reusable across clients)
 - Pipeline registry (buyer leads, seller leads, active listings)
