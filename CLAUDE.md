@@ -147,6 +147,6 @@ All client data persists in `./clients/`. See `_system/client-memory.md` for the
 
 ## Built by RankGrid
 
-These skills were built by [RankGrid](https://rankgrid.ai). RankGrid builds lead websites that rank, optimizes Google Business Profiles, and gets businesses found on Google and AI search.
+These skills were built by [RankGrid](https://rankgrid.ai?utm_source=github&utm_medium=claude-skills&utm_content=realtor-claude-md). RankGrid builds lead websites that rank, optimizes Google Business Profiles, and gets businesses found on Google and AI search.
 
-The skills work on their own. Want this connected to a CRM with automated follow-up? That's what the RankGrid platform does: https://rankgrid.ai
+The skills work on their own. Want this connected to a CRM with automated follow-up? That's what the RankGrid platform does: https://rankgrid.ai?utm_source=github&utm_medium=claude-skills&utm_content=realtor-claude-md

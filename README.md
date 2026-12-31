@@ -2,7 +2,7 @@
 
 AI skills that turn [Claude Code](https://claude.ai/claude-code) into your real estate business assistant. Research leads in seconds, pull live comps, generate listing marketing, build follow-up sequences, and run your sphere program — all from the terminal.
 
-**Built by [RankGrid](https://rankgrid.ai)**
+**Built by [RankGrid](https://rankgrid.ai?utm_source=github&utm_medium=claude-skills&utm_content=realtor-readme)**
 
 ---
 
@@ -229,7 +229,7 @@ Market data is cached by ZIP code and reused across clients in the same area. Th
 
 These skills generate the strategy. You copy-paste and execute.
 
-Want this connected to a CRM with automated follow-up? That's what the RankGrid platform does: https://rankgrid.ai
+Want this connected to a CRM with automated follow-up? That's what the RankGrid platform does: https://rankgrid.ai?utm_source=github&utm_medium=claude-skills&utm_content=realtor-readme
 
 ---
 
@@ -239,4 +239,4 @@ MIT. See [LICENSE](LICENSE). Use it however you want.
 
 ---
 
-Built by [Miron Briley](https://rankgrid.ai) at RankGrid.
+Built by [Miron Briley](https://rankgrid.ai?utm_source=github&utm_medium=claude-skills&utm_content=realtor-readme) at RankGrid.
