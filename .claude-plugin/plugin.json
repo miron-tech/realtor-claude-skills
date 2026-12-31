@@ -1,6 +1,6 @@
 {
   "name": "realtor",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Claude Code skills for real estate agents: lead research, live comps, listing presentations, listing marketing, open houses, market reports, nurture sequences, sphere and review engines, and investor analysis. Works with built-in web search; Perplexity and Firecrawl are optional upgrades.",
   "author": {
     "name": "RankGrid",
