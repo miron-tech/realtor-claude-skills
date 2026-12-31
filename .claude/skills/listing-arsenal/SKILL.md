@@ -649,7 +649,7 @@ Platform values:
 
 1. MLS short description: 250 characters max. Count precisely.
 2. MLS full description: 1,000 characters max.
-3. No words from the HARD NO list (read brand-voice-SKILL.md).
+3. No words from the HARD NO list (see `_system/output-format.md`).
 4. All copy must be specific to the actual property. Reference real
    features, real rooms, real neighborhood details. Never write
    "beautiful home in great neighborhood" -- name the neighborhood,

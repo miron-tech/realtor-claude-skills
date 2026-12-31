@@ -916,7 +916,7 @@ Here is the full output for ZIP code 75214 (Lakewood, Dallas TX):
 
 ## CONSTRAINTS
 
-- No words from the HARD NO list (brand-voice-SKILL.md)
+- No words from the HARD NO list (`_system/output-format.md`)
 - All scripts must feel conversational, not salesy
 - Reference specific data in every piece -- never generic
 - Every content piece must be able to stand alone

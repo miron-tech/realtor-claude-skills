@@ -378,3 +378,22 @@ RIGHT:
                                                     ← blank line
 ..→ /nurture-coach   Build follow-up (~3 min)       ← 2-space indent
 ```
+
+---
+
+## HARD NO Words
+
+Every skill checks its copy against this list. These words make writing sound like a template or a robot, and buyers and sellers tune them out.
+
+- game-changing, game-changer
+- best practices
+- at the end of the day
+- leverage, utilize
+- circle back, touch base
+- "Hope this finds you well" / "Hope this email finds you well"
+- stunning, gorgeous, dream home, must-see, won't last long
+- nestled, boasts, oasis
+- unlock, elevate, seamless, cutting-edge, synergy
+- "dive in", "in today's market"
+
+Say the specific thing instead: the square footage, the school, the price per foot, the real reason it's a fit.

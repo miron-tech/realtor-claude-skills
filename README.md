@@ -124,6 +124,9 @@ git clone https://github.com/miron-tech/realtor-claude-skills.git
 cd realtor-claude-skills
 ```
 
+The tools install as real Claude Code skills in `.claude/skills/`. Start Claude Code in the folder and type `/` to see them (`/start-here` and the rest), or just ask in plain English and Claude picks the right one.
+
+
 ### 3. Connect Data Sources (Recommended)
 
 The skills work best with live data. Add these MCP servers from your terminal. `--scope user` makes them available in every project.

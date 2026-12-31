@@ -1061,7 +1061,7 @@ Input: "1847 Lakewood Blvd, Dallas TX 75214" -- expired
 
 ## CONSTRAINTS
 
-- No words from the HARD NO list (brand-voice-SKILL.md)
+- No words from the HARD NO list (`_system/output-format.md`)
 - Never trash the previous agent -- show expertise, not criticism
 - Every script must reference specific data from the analysis
 - Phone scripts must include objection handling (minimum 3 objections)

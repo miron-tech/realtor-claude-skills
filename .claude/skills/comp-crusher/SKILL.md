@@ -475,8 +475,8 @@ Follow _system/output-format.md exactly. Structure:
   Never present net proceeds as guaranteed.
 - **Round prices.** List prices round to nearest $5,000.
   Net proceeds show exact calculation.
-- **No HARD NO words.** Read brand-voice-SKILL.md. Never use words
-  from that list.
+- **No HARD NO words.** Never use words from the HARD NO list in
+  `_system/output-format.md`.
 - **No RankGrid callout.** This is a research-only skill. Do NOT
   include the Manual vs Autopilot section.
 - **Comp math transparency.** Does every adjustment show its full
